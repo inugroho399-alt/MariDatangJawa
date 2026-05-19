@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Generator Link Undangan - Zahra & Andi</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Great+Vibes&display=swap');
+    
+    :root {
+      --sage: #d4b5b0;
+      --sage-light: #ebd6d3;
+      --sage-dark: #c2a39b;
+      --dusty-rose: #d4b5b0;
+      --dusty-rose-light: #ebd6d3;
+      --ivory: #faf7f5;
+      --ivory-dark: #f3ecea;
+      --gold: #c2a39b;
+      --gold-light: #d4b5b0;
+      --gold-dark: #a88880;
+      --taupe: #8a7e7b;
+      --dark: #4a403d;
+      --text: #4a403d;
+      --text-light: #8a7e7b;
+      --glass: rgba(255, 255, 255, 0.65);
+      --glass-border: rgba(255, 255, 255, 0.4);
+      --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.08);
+      --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+      --radius-sm: 8px;
+      --radius-md: 16px;
+      --radius-lg: 32px;
+    }
+    
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    body {
+      font-family: 'Lora', serif;
+      background: linear-gradient(135deg, var(--ivory) 0%, var(--ivory-dark) 50%, var(--dusty-rose-light) 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      color: var(--text);
+      position: relative;
+      overflow-x: hidden;
+    }
+    
+    body::before {
+      content: '';
+      position: fixed;
+      top: -50%;
+      right: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(181,148,73,0.05) 0%, transparent 70%);
+      animation: rotate 30s linear infinite;
+      pointer-events: none;
+    }
+    
+    @keyframes rotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    
+    .container {
+      max-width: 750px;
+      width: 100%;
+      background: var(--glass);
+      backdrop-filter: blur(25px);
+      -webkit-backdrop-filter: blur(25px);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      padding: 3.5rem 3rem;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      z-index: 1;
+      animation: fadeInUp 0.8s ease;
+    }
+    
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .header {
+      text-align: center;
+      margin-bottom: 3rem;
+      position: relative;
+    }
+    
+    .header::after {
+      content: '';
+      display: block;
+      width: 80px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 1.5rem auto 0;
+    }
+    
+    .header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      color: var(--dark);
+      margin-bottom: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+    
+    .header h1 i {
+      color: var(--gold);
+      margin-right: 0.5rem;
+      font-size: 1.8rem;
+    }
+    
+    .header p {
+      font-family: 'Cormorant Garamond', serif;
+      color: var(--taupe);
+      font-size: 1.05rem;
+      font-style: italic;
+      letter-spacing: 0.5px;
+    }
+    
+    .form-section {
+      margin-bottom: 2rem;
+    }
+    
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+    
+    .form-group label {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.05rem;
+      color: var(--dark);
+      margin-bottom: 0.6rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+    }
+    
+    .form-group label i {
+      color: var(--gold);
+      margin-right: 0.4rem;
+    }
+    
+    .form-group input {
+      width: 100%;
+      padding: 1rem 1.3rem;
+      font-family: 'Lora', serif;
+      font-size: 0.95rem;
+      border: 1.5px solid var(--dusty-rose-light);
+      border-radius: 12px;
+      background: rgba(255, 253, 247, 0.8);
+      color: var(--text);
+      transition: all 0.3s ease;
+    }
+    
+    .form-group input:focus {
+      outline: none;
+      border-color: var(--gold);
+      background: #fff;
+      box-shadow: 0 0 0 4px rgba(181, 148, 73, 0.1);
+      transform: translateY(-2px);
+    }
+    
+    .btn-generate {
+      width: 100%;
+      padding: 1.1rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      color: #fff;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      box-shadow: 0 4px 15px rgba(166, 139, 76, 0.3);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .btn-generate::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      transform: translate(-50%, -50%);
+      transition: width 0.6s, height 0.6s;
+    }
+    
+    .btn-generate:hover::before {
+      width: 300px;
+      height: 300px;
+    }
+    
+    .btn-generate:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(166, 139, 76, 0.4);
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+    }
+    
+    .btn-generate i {
+      position: relative;
+      z-index: 1;
+    }
+    
+    .result-section {
+      display: none;
+      margin-top: 2.5rem;
+      padding: 2rem;
+      background: rgba(255, 255, 255, 0.5);
+      backdrop-filter: blur(10px);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--gold-light);
+      box-shadow: var(--shadow-md);
+    }
+    
+    .result-section.show {
+      display: block;
+      animation: slideIn 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    @keyframes slideIn {
+      from { 
+        opacity: 0; 
+        transform: translateY(20px) scale(0.95); 
+      }
+      to { 
+        opacity: 1; 
+        transform: translateY(0) scale(1); 
+      }
+    }
+    
+    .result-label {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      color: var(--sage);
+      margin-bottom: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    
+    .result-label i {
+      color: var(--gold);
+      font-size: 1.1rem;
+    }
+    
+    .url-display {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+    
+    .url-text {
+      flex: 1;
+      padding: 1rem 1.2rem;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1.5px solid var(--dusty-rose-light);
+      border-radius: 10px;
+      font-size: 0.85rem;
+      color: var(--text);
+      word-break: break-all;
+      font-family: 'Courier New', monospace;
+      line-height: 1.6;
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.05);
+    }
+    
+    .btn-copy {
+      padding: 0.9rem 1.5rem;
+      background: linear-gradient(135deg, var(--sage), var(--sage-dark));
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-family: 'Lora', serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(93, 109, 78, 0.3);
+    }
+    
+    .btn-copy:hover {
+      background: linear-gradient(135deg, var(--sage-light), var(--sage));
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(93, 109, 78, 0.4);
+    }
+    
+    .btn-copy.copied {
+      background: linear-gradient(135deg, #28a745, #20c997);
+      animation: successPulse 0.5s ease;
+    }
+    
+    @keyframes successPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+    
+    .qr-section {
+      text-align: center;
+      margin-top: 2rem;
+      padding-top: 2rem;
+      border-top: 1px dashed var(--gold-light);
+    }
+    
+    #qrcode {
+      display: inline-block;
+      padding: 1.5rem;
+      background: #fff;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-md);
+      border: 2px solid var(--ivory-dark);
+      margin-top: 1rem;
+      transition: all 0.3s ease;
+    }
+    
+    #qrcode:hover {
+      transform: scale(1.05);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--gold-light);
+    }
+    
+    /* WhatsApp Section */
+    .whatsapp-section {
+      margin-top: 2rem;
+      padding-top: 2rem;
+      border-top: 1px dashed var(--gold-light);
+    }
+    
+    .whatsapp-section textarea {
+      width: 100%;
+      padding: 1.2rem;
+      border: 1.5px solid var(--dusty-rose-light);
+      border-radius: 12px;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      font-size: 0.9rem;
+      line-height: 1.8;
+      resize: vertical;
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--text);
+      margin-bottom: 1rem;
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.05);
+      transition: all 0.3s ease;
+    }
+    
+    .whatsapp-section textarea:focus {
+      outline: none;
+      border-color: var(--gold);
+      box-shadow: 0 0 0 4px rgba(181, 148, 73, 0.1);
+    }
+    
+
+    
+    .guest-list {
+      margin-top: 3rem;
+      padding-top: 2.5rem;
+      border-top: 2px dashed var(--gold-light);
+    }
+    
+    .guest-list h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      color: var(--dark);
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 700;
+    }
+    
+    .guest-list h3 i {
+      color: var(--gold);
+      font-size: 1.3rem;
+    }
+    
+    .guest-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 1.3rem;
+      background: rgba(255, 255, 255, 0.8);
+      border-radius: 12px;
+      margin-bottom: 0.8rem;
+      border: 1.5px solid var(--dusty-rose-light);
+      transition: all 0.3s ease;
+      box-shadow: var(--shadow-sm);
+    }
+    
+    .guest-item:hover {
+      transform: translateX(5px);
+      border-color: var(--gold-light);
+      box-shadow: var(--shadow-md);
+      background: rgba(255, 255, 255, 0.95);
+    }
+    
+    .guest-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--dark);
+      letter-spacing: 0.5px;
+    }
+    
+    .guest-actions {
+      display: flex;
+      gap: 0.5rem;
+    }
+    
+    .btn-small {
+      padding: 0.5rem 1rem;
+      font-size: 0.85rem;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-weight: 600;
+      box-shadow: var(--shadow-sm);
+    }
+    
+    .btn-copy-small {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: #fff;
+    }
+    
+    .btn-copy-small:hover {
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+    
+
+    
+    .btn-delete {
+      background: linear-gradient(135deg, #fce8e6, #f5c6cb);
+      color: #d93025;
+    }
+    
+    .btn-delete:hover {
+      background: linear-gradient(135deg, #d93025, #c82333);
+      color: #fff;
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+    
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 2rem;
+      color: var(--sage);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: all 0.3s;
+    }
+    
+    .back-link:hover {
+      color: var(--gold);
+      transform: translateX(-5px);
+    }
+    
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-top: 3rem;
+      padding: 0.8rem 1.5rem;
+      color: var(--sage);
+      text-decoration: none;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      border: 1.5px solid var(--sage-light);
+      border-radius: 50px;
+      transition: all 0.3s ease;
+      background: rgba(255, 255, 255, 0.5);
+    }
+    
+    .back-link:hover {
+      color: #fff;
+      background: var(--sage);
+      border-color: var(--sage);
+      transform: translateX(-5px);
+      box-shadow: var(--shadow-md);
+    }
+    
+    .back-link i {
+      transition: transform 0.3s ease;
+    }
+    
+    .back-link:hover i {
+      transform: translateX(-3px);
+    }
+    
+    @media (max-width: 640px) {
+      .container {
+        padding: 2.5rem 1.8rem;
+      }
+      
+      .header h1 {
+        font-size: 1.7rem;
+      }
+      
+      .header p {
+        font-size: 0.95rem;
+      }
+      
+      .url-display {
+        flex-direction: column;
+      }
+      
+      .btn-copy {
+        width: 100%;
+      }
+      
+      .guest-item {
+        flex-direction: column;
+        gap: 1rem;
+        align-items: flex-start;
+      }
+      
+      .guest-actions {
+        width: 100%;
+        justify-content: flex-end;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1><i class="fa-solid fa-link"></i> Generator Link Undangan</h1>
+      <p>Buat link personal untuk setiap tamu undangan</p>
+    </div>
+    
+    <div class="form-section">
+      <div class="form-group">
+        <label for="guestName">
+          <i class="fa-solid fa-user"></i> Nama Tamu
+        </label>
+        <input 
+          type="text" 
+          id="guestName" 
+          placeholder="Contoh: Budi Santoso"
+          autocomplete="off"
+        >
+      </div>
+      
+      <button class="btn-generate" onclick="generateURL()">
+        <i class="fa-solid fa-wand-magic-sparkles"></i>
+        Generate Link
+      </button>
+    </div>
+    
+    <div class="result-section" id="resultSection">
+      <div class="result-label">
+        <i class="fa-solid fa-check-circle"></i> Link Undangan Berhasil Dibuat
+      </div>
+      
+      <div class="url-display">
+        <div class="url-text" id="generatedURL"></div>
+        <button class="btn-copy" onclick="copyURL()">
+          <i class="fa-solid fa-copy"></i> Salin
+        </button>
+      </div>
+      
+      <div class="qr-section">
+        <div class="result-label">QR Code</div>
+        <div id="qrcode"></div>
+      </div>
+      
+      <!-- WhatsApp Template Section -->
+      <div class="whatsapp-section">
+        <div class="result-label">
+          <i class="fa-brands fa-whatsapp"></i> Template Pesan WhatsApp
+        </div>
+        <textarea id="waMessage" rows="12" readonly></textarea>
+        <button class="btn-copy" onclick="copyWAMessage()" style="width: 100%;">
+          <i class="fa-solid fa-copy"></i> Salin Pesan
+        </button>
+      </div>
+    </div>
+    
+    <div class="guest-list" id="guestList" style="display: none;">
+      <h3><i class="fa-solid fa-list"></i> Daftar Tamu</h3>
+      <div id="guestItems"></div>
+    </div>
+    
+    <a href="../index.html" class="back-link">
+      <i class="fa-solid fa-arrow-left"></i>
+      Kembali ke Undangan
+    </a>
+  </div>
+  
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+  <script>
+    let guests = JSON.parse(localStorage.getItem('weddingGuests') || '[]');
+    let currentQR = null;
+    let currentGuestName = '';
+    let currentURL = '';
+    
+    // WhatsApp Message Template
+    const WA_TEMPLATE = `Assalamualaikum Warahmatullahi Wabarakatuh
+
+Kepada Yth.
+Bapak/Ibu/Saudara/i *{NAMA}*
+
+Tanpa mengurangi rasa hormat, kami mengundang Bapak/Ibu/Saudara/i untuk hadir di acara pernikahan kami:
+
+👰🤵 *Zahra & Andi*
+📅 Minggu, 14 Juni 2026
+⏰ Pukul 08.00 WIB s/d selesai
+📍 The Garden Venue, Serang
+
+Untuk informasi lengkap, silakan buka undangan digital kami:
+🔗 {LINK}
+
+Merupakan suatu kehormatan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu.
+
+Atas perhatian dan doa restunya, kami ucapkan terima kasih.
+
+Wassalamualaikum Warahmatullahi Wabarakatuh
+
+_Zahra & Andi_`;
+    
+    function generateURL() {
+      const nameInput = document.getElementById('guestName');
+      const name = nameInput.value.trim();
+      
+      if (!name) {
+        alert('Mohon masukkan nama tamu');
+        return;
+      }
+      
+      // Generate URL - always point to root index.html
+      const baseURL = window.location.origin + '/index.html';
+      const fullURL = `${baseURL}?to=${encodeURIComponent(name)}`;
+      
+      // Store current data
+      currentGuestName = name;
+      currentURL = fullURL;
+      
+      // Display result
+      document.getElementById('generatedURL').textContent = fullURL;
+      document.getElementById('resultSection').classList.add('show');
+      
+      // Generate WhatsApp message
+      const waMessage = WA_TEMPLATE
+        .replace('{NAMA}', name)
+        .replace('{LINK}', fullURL);
+      document.getElementById('waMessage').value = waMessage;
+      
+      // Generate QR Code
+      const qrContainer = document.getElementById('qrcode');
+      qrContainer.innerHTML = '';
+      
+      if (currentQR) {
+        currentQR.clear();
+      }
+      
+      currentQR = new QRCode(qrContainer, {
+        text: fullURL,
+        width: 200,
+        height: 200,
+        colorDark: "#2D2A26",
+        colorLight: "#ffffff",
+        correctLevel: QRCode.CorrectLevel.H
+      });
+      
+      // Save to localStorage
+      if (!guests.find(g => g.name === name)) {
+        guests.push({ 
+          name, 
+          url: fullURL, 
+          date: new Date().toISOString()
+        });
+        localStorage.setItem('weddingGuests', JSON.stringify(guests));
+        renderGuestList();
+      }
+      
+      // Clear input
+      nameInput.value = '';
+      nameInput.focus();
+    }
+    
+    function copyURL() {
+      const urlText = document.getElementById('generatedURL').textContent;
+      const btn = event.target.closest('.btn-copy');
+      
+      navigator.clipboard.writeText(urlText).then(() => {
+        const originalHTML = btn.innerHTML;
+        btn.innerHTML = '<i class="fa-solid fa-check"></i> Tersalin!';
+        btn.classList.add('copied');
+        
+        setTimeout(() => {
+          btn.innerHTML = originalHTML;
+          btn.classList.remove('copied');
+        }, 2000);
+      }).catch(() => {
+        alert('Gagal menyalin. Silakan salin manual.');
+      });
+    }
+    
+    function copyWAMessage() {
+      const waMessage = document.getElementById('waMessage').value;
+      const btn = event.target.closest('.btn-copy');
+      
+      navigator.clipboard.writeText(waMessage).then(() => {
+        const originalHTML = btn.innerHTML;
+        btn.innerHTML = '<i class="fa-solid fa-check"></i> Tersalin!';
+        btn.classList.add('copied');
+        
+        setTimeout(() => {
+          btn.innerHTML = originalHTML;
+          btn.classList.remove('copied');
+        }, 2000);
+      }).catch(() => {
+        alert('Gagal menyalin. Silakan salin manual.');
+      });
+    }
+    
+
+    
+    function copyGuestURL(url) {
+      navigator.clipboard.writeText(url).then(() => {
+        const btn = event.target.closest('.btn-copy-small');
+        const originalHTML = btn.innerHTML;
+        btn.innerHTML = '<i class="fa-solid fa-check"></i>';
+        
+        setTimeout(() => {
+          btn.innerHTML = originalHTML;
+        }, 1500);
+      });
+    }
+    
+
+    
+    function deleteGuest(name) {
+      if (confirm(`Hapus ${name} dari daftar?`)) {
+        guests = guests.filter(g => g.name !== name);
+        localStorage.setItem('weddingGuests', JSON.stringify(guests));
+        renderGuestList();
+      }
+    }
+    
+    function renderGuestList() {
+      const listContainer = document.getElementById('guestList');
+      const itemsContainer = document.getElementById('guestItems');
+      
+      if (guests.length === 0) {
+        listContainer.style.display = 'none';
+        return;
+      }
+      
+      listContainer.style.display = 'block';
+      itemsContainer.innerHTML = guests.map(guest => `
+        <div class="guest-item">
+          <div style="flex: 1;">
+            <span class="guest-name">${guest.name}</span>
+          </div>
+          <div class="guest-actions">
+            <button class="btn-small btn-copy-small" onclick="copyGuestURL('${guest.url}')" title="Copy Link">
+              <i class="fa-solid fa-copy"></i>
+            </button>
+            <button class="btn-small btn-delete" onclick="deleteGuest('${guest.name}')" title="Hapus">
+              <i class="fa-solid fa-trash"></i>
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+    
+    // Enter key support
+    document.getElementById('guestName').addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') {
+        generateURL();
+      }
+    });
+    
+    // Initial render
+    renderGuestList();
+  </script>
+</body>
+</html>

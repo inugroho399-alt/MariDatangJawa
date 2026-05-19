@@ -1,0 +1,26 @@
+{
+  "name": "maridatang",
+  "version": "2.0.0",
+  "description": "Premium wedding invitation website with Supabase backend - Zahra & Andi",
+  "author": "MariDatang Team",
+  "license": "MIT",
+  "keywords": [
+    "wedding",
+    "invitation",
+    "undangan",
+    "pernikahan",
+    "digital"
+  ],
+  "scripts": {
+    "dev": "npx serve .",
+    "preview": "npx serve ."
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.44.4"
+  },
+  "devDependencies": {},
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/wedding-invitation.git"
+  }
+}

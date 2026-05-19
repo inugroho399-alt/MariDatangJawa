@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Undangan Pernikahan Adat Jawa Zahra & Andi - 14 Juni 2026. Mengundang Anda untuk hadir dan memberi doa restu.">
+  <title>Zahra & Andi - Undangan Pernikahan Jawa</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cinzel:wght@400;500;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,500&family=Montserrat:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="assets/style.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js/dist/umd/supabase.js"></script>
+  <script src="assets/config.js" onerror="console.log('Using default config')"></script>
+</head>
+
+<body>
+  <div class="scroll-progress" id="scrollProgress"></div>
+  <div id="petalsContainer" class="particles-container"></div>
+  <div class="experience-loader" id="experienceLoader" aria-label="Memuat undangan">
+    <div class="loader-scene"></div>
+    <div class="loader-content">
+      <span class="loader-mark"></span>
+      <p>Merangkai Undangan</p>
+      <strong>Zahra & Andi</strong>
+      <div class="loader-line"><span></span></div>
+    </div>
+  </div>
+
+  <section class="cover" id="cover" aria-label="Sampul undangan">
+    <div class="cover-bg"></div>
+    <div class="cover-vignette"></div>
+    <div class="cinematic-light" aria-hidden="true"></div>
+    <div class="cover-garlands" aria-hidden="true">
+      <span></span><span></span><span></span><span></span>
+    </div>
+    <div class="mist-layer mist-one" aria-hidden="true"></div>
+    <div class="mist-layer mist-two" aria-hidden="true"></div>
+
+    <div class="cover-panel">
+      <p class="kicker">Undangan Pernikahan Adat Jawa</p>
+      <h1>Zahra <span>&</span> Andi</h1>
+      <p class="cover-date">Minggu, 14 Juni 2026</p>
+
+      <div class="guest-card" id="guestGreeting">
+        <small>Kepada Yth.</small>
+        <strong>Bapak/Ibu/Saudara/i</strong>
+      </div>
+
+      <button class="btn-open" id="openBtn">
+        <i class="fa-solid fa-envelope-open-text"></i>
+        <span>Buka Undangan</span>
+      </button>
+    </div>
+  </section>
+
+  <main>
+    <section class="hero-scene" id="quote">
+      <div class="hero-media"></div>
+      <div class="hero-parallax hero-foreground" aria-hidden="true"></div>
+      <div class="couple-glow" aria-hidden="true"></div>
+      <div class="hero-copy couple-intro reveal">
+        <p class="kicker">The Wedding Of</p>
+        <h2>Zahra & Andi</h2>
+        <p class="hero-date">14.06.2026</p>
+        <blockquote>
+          "Dan di antara tanda-tanda kebesaran-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri,
+          agar kamu merasa tenteram kepadanya."
+        </blockquote>
+        <p class="quote-author">QS. Ar-Rum: 21</p>
+      </div>
+      <div class="scroll-cue" aria-hidden="true">
+        <span></span>
+      </div>
+    </section>
+
+    <section class="ritual-band" aria-label="Rangkaian nuansa adat">
+      <div class="ritual-track">
+        <span>Tarub</span>
+        <span>Siraman</span>
+        <span>Midodareni</span>
+        <span>Akad</span>
+        <span>Panggih</span>
+        <span>Resepsi</span>
+        <span>Paes Ageng</span>
+        <span>Kirab</span>
+      </div>
+    </section>
+
+    <section class="scene-divider aisle-divider" aria-label="Suasana menuju pelaminan">
+      <div class="scene-layer scene-back"></div>
+      <div class="scene-layer scene-mid"></div>
+      <div class="scene-copy reveal-scale">
+        <p class="kicker">Sampun Rawuh</p>
+        <h2>Menuju Hari Bahagia</h2>
+        <p>Setiap langkah dirangkai dalam doa, restu keluarga, dan suasana adat yang hangat.</p>
+      </div>
+    </section>
+
+    <section class="section couple-section" id="couple">
+      <div class="section-heading reveal">
+        <p class="kicker">Mempelai</p>
+        <h2>Zahra Amelia & Andi Pratama</h2>
+        <p>Hari bahagia ini adalah tentang dua insan, dua keluarga, dan doa yang menyatukan langkah mereka.</p>
+      </div>
+
+      <div class="couple-profile-stage">
+        <div class="profile-photo reveal-scale">
+          <img src="assets/jawa-couple-spotlight.png" alt="Zahra dan Andi">
+        </div>
+
+        <div class="profile-details">
+          <article class="profile-card reveal-left">
+            <span>01</span>
+            <small>Calon Pengantin Wanita</small>
+            <h3>Zahra Amelia Putri</h3>
+            <p>Putri pertama dari Bapak H. Ahmad Fauzi dan Ibu Hj. Siti Nurhaliza</p>
+            <a href="#" target="_blank"><i class="fa-brands fa-instagram"></i> @zahraamelia</a>
+          </article>
+
+          <article class="profile-card reveal-right">
+            <span>02</span>
+            <small>Calon Pengantin Pria</small>
+            <h3>Andi Pratama Putra</h3>
+            <p>Putra kedua dari Bapak H. Budiman Pratama dan Ibu Hj. Ratna Dewi</p>
+            <a href="#" target="_blank"><i class="fa-brands fa-instagram"></i> @andipratama</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section event-section" id="event">
+      <div class="section-heading reveal">
+        <p class="kicker">Waktu & Tempat</p>
+        <h2>Rangkaian Acara</h2>
+      </div>
+
+      <div class="countdown-wrapper reveal" id="countdown">
+        <div class="cd-box"><span id="cdDays">00</span><p>Hari</p></div>
+        <div class="cd-box"><span id="cdHours">00</span><p>Jam</p></div>
+        <div class="cd-box"><span id="cdMins">00</span><p>Menit</p></div>
+        <div class="cd-box"><span id="cdSecs">00</span><p>Detik</p></div>
+      </div>
+
+      <div class="event-grid reveal">
+        <article class="event-card stagger-item">
+          <span class="event-number">01</span>
+          <div class="event-icon"><i class="fa-solid fa-ring"></i></div>
+          <div class="event-copy">
+            <p class="event-label">Ikrar Suci</p>
+            <h3>Akad Nikah</h3>
+            <div class="event-meta">
+              <span><i class="fa-regular fa-calendar"></i> Minggu, 14 Juni 2026</span>
+              <span><i class="fa-regular fa-clock"></i> 08:00 - 10:00 WIB</span>
+              <strong><i class="fa-solid fa-location-dot"></i> Masjid Agung Al-Bantani, Serang</strong>
+            </div>
+          </div>
+          <div class="event-actions">
+            <a href="https://maps.google.com/?q=Masjid+Agung+Al-Bantani+Serang" target="_blank" class="btn-sm">
+              <i class="fa-solid fa-map"></i> Maps
+            </a>
+            <button onclick="addToCalendar('akad')" class="btn-sm btn-outline">
+              <i class="fa-regular fa-calendar-plus"></i> Simpan
+            </button>
+          </div>
+        </article>
+
+        <article class="event-card stagger-item featured-event">
+          <span class="event-number">02</span>
+          <div class="event-icon"><i class="fa-solid fa-champagne-glasses"></i></div>
+          <div class="event-copy">
+            <p class="event-label">Pesta Bahagia</p>
+            <h3>Resepsi</h3>
+            <div class="event-meta">
+              <span><i class="fa-regular fa-calendar"></i> Minggu, 14 Juni 2026</span>
+              <span><i class="fa-regular fa-clock"></i> 11:00 - 14:00 WIB</span>
+              <strong><i class="fa-solid fa-location-dot"></i> The Garden Venue, Serang</strong>
+            </div>
+          </div>
+          <div class="event-actions">
+            <a href="https://maps.google.com/?q=The+Garden+Venue+Serang" target="_blank" class="btn-sm">
+              <i class="fa-solid fa-map"></i> Maps
+            </a>
+            <button onclick="addToCalendar('resepsi')" class="btn-sm btn-outline">
+              <i class="fa-regular fa-calendar-plus"></i> Simpan
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="detail-interlude">
+      <div class="detail-photo reveal-left"></div>
+      <div class="detail-copy reveal-right">
+        <p class="kicker">Rinonce Ing Rasa</p>
+        <h2>Nuansa Adat Jawa</h2>
+        <p>
+          Detail batik, melati, cahaya temaram, dan ornamen klasik dirangkai untuk membawa tamu masuk ke suasana
+          pernikahan yang lebih hidup dan berkesan.
+        </p>
+        <div class="detail-points">
+          <span>Melati</span>
+          <span>Batik</span>
+          <span>Gebyok</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="gallery-section" id="gallery">
+      <div class="gallery-halo" aria-hidden="true"></div>
+      <div class="gallery-intro reveal">
+        <p class="kicker">Kenangan Rinonce</p>
+        <h2>Galeri</h2>
+      </div>
+
+      <div class="editorial-gallery">
+        <button class="gallery-item gallery-large reveal" onclick="openLightbox(this)">
+          <img data-src="img/gambar1.png" alt="Galeri pernikahan 1" class="lazy-image">
+        </button>
+        <button class="gallery-item reveal" onclick="openLightbox(this)">
+          <img data-src="img/gambar2.png" alt="Galeri pernikahan 2" class="lazy-image">
+        </button>
+        <button class="gallery-item reveal" onclick="openLightbox(this)">
+          <img data-src="img/gambar3.png" alt="Galeri pernikahan 3" class="lazy-image">
+        </button>
+        <button class="gallery-item gallery-wide reveal" onclick="openLightbox(this)">
+          <img data-src="img/gambar 4.png" alt="Galeri pernikahan 4" class="lazy-image">
+        </button>
+      </div>
+    </section>
+
+    <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+      <button class="lightbox__close" aria-label="Tutup">&times;</button>
+      <img src="" alt="Preview" id="lightboxImg">
+    </div>
+
+    <section class="section story-section" id="story">
+      <div class="section-heading reveal">
+        <p class="kicker">Lelakon Katresnan</p>
+        <h2>Our Story</h2>
+      </div>
+
+      <div class="story-line">
+        <article class="story-card reveal">
+          <span>2020</span>
+          <h3>Awal Bertemu</h3>
+          <p>Takdir mempertemukan kami di acara kampus. Sebuah sapaan sederhana menjadi awal dari segalanya.</p>
+        </article>
+        <article class="story-card reveal">
+          <span>2022</span>
+          <h3>Menjadi Satu Cerita</h3>
+          <p>Hari-hari berlalu, kami memilih saling menjaga komitmen dan mengukir cerita bersama.</p>
+        </article>
+        <article class="story-card reveal">
+          <span>2025</span>
+          <h3>Lamaran</h3>
+          <p>Dengan restu keluarga, janji diikat sebagai tanda keseriusan melangkah ke pelaminan.</p>
+        </article>
+        <article class="story-card reveal">
+          <span>2026</span>
+          <h3>Pernikahan</h3>
+          <p>Kami menyempurnakan ibadah dan memulai lembaran baru sebagai suami istri.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section rsvp-section" id="rsvp">
+      <div class="section-heading reveal">
+        <p class="kicker">Pangestu</p>
+        <h2>RSVP & Ucapan</h2>
+      </div>
+
+      <div class="rsvp-layout">
+        <div class="rsvp-form-box reveal-left">
+          <h3>Kirim Ucapan</h3>
+          <form id="rsvpForm">
+            <input type="text" name="website" id="website" style="display: none;" tabindex="-1" autocomplete="off">
+            <div class="input-grp">
+              <input type="text" id="rsvpName" placeholder="Nama Lengkap" required>
+            </div>
+            <div class="input-grp">
+              <select id="rsvpAttend" required>
+                <option value="" disabled selected>Konfirmasi Kehadiran</option>
+                <option value="hadir">Insya Allah Hadir</option>
+                <option value="tidak">Maaf, Tidak Bisa Hadir</option>
+                <option value="ragu">Masih Ragu</option>
+              </select>
+            </div>
+            <div class="input-grp">
+              <select id="rsvpGuests">
+                <option value="1">1 Orang</option>
+                <option value="2">2 Orang</option>
+                <option value="3">3 Orang</option>
+              </select>
+            </div>
+            <div class="input-grp">
+              <textarea id="rsvpMsg" placeholder="Tulis ucapan & doa..." required></textarea>
+              <small class="draft-info" id="draftInfo"></small>
+            </div>
+            <button type="submit" class="btn-submit" id="submitBtn">Kirim Ucapan</button>
+          </form>
+        </div>
+
+        <div class="wishes-box reveal-right">
+          <h3>Doa & Harapan</h3>
+          <div class="wishes-scroll" id="wishesContainer">
+            <div class="wishes-loading">
+              <div class="skel-wish"></div>
+              <div class="skel-wish"></div>
+              <div class="skel-wish"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section gift-section" id="gift">
+      <div class="section-heading reveal">
+        <p class="kicker">Tali Asih</p>
+        <h2>Wedding Gift</h2>
+        <p>Bagi keluarga dan sahabat yang ingin mengirimkan hadiah, silakan melalui tautan berikut.</p>
+      </div>
+
+      <div class="gift-cards reveal">
+        <article class="gift-card stagger-item">
+          <i class="fa-solid fa-credit-card gift-icon"></i>
+          <h3>BCA</h3>
+          <p>Zahra Amelia Putri</p>
+          <strong>1234567890</strong>
+          <button class="btn-copy" onclick="copyText('1234567890', this)">
+            <i class="fa-regular fa-copy"></i> Salin Rekening
+          </button>
+        </article>
+        <article class="gift-card stagger-item">
+          <i class="fa-solid fa-credit-card gift-icon"></i>
+          <h3>Mandiri</h3>
+          <p>Andi Pratama Putra</p>
+          <strong>0987654321</strong>
+          <button class="btn-copy" onclick="copyText('0987654321', this)">
+            <i class="fa-regular fa-copy"></i> Salin Rekening
+          </button>
+        </article>
+        <article class="gift-card stagger-item">
+          <i class="fa-solid fa-qrcode gift-icon"></i>
+          <h3>QRIS</h3>
+          <p>Scan untuk transfer</p>
+          <img src="img/qris.jpg" alt="QRIS" class="qris-img">
+        </article>
+      </div>
+    </section>
+
+    <section class="closing-section" id="closing">
+      <div class="closing-inner reveal">
+        <p class="kicker">Matur Nuwun</p>
+        <h2>Terima Kasih</h2>
+        <p>
+          Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan
+          memberikan doa restu kepada kedua mempelai.
+        </p>
+        <h3>Zahra & Andi</h3>
+        <small>E-Invitation by MariDatang.id</small>
+      </div>
+    </section>
+  </main>
+
+  <button class="music-toggle" id="musicToggle" style="display:none;" onclick="toggleMusic()" aria-label="Musik">
+    <span id="musicIcon"><i class="fa-solid fa-music"></i></span>
+  </button>
+
+  <nav class="nav-menu" id="navDots" style="display:none;" aria-label="Navigasi undangan">
+    <button class="nav-item active" data-tooltip="Beranda" onclick="scrollToSection('quote')"><i
+        class="fa-solid fa-house"></i></button>
+    <button class="nav-item" data-tooltip="Mempelai" onclick="scrollToSection('couple')"><i
+        class="fa-solid fa-heart"></i></button>
+    <button class="nav-item" data-tooltip="Acara" onclick="scrollToSection('event')"><i
+        class="fa-solid fa-calendar-days"></i></button>
+    <button class="nav-item" data-tooltip="Galeri" onclick="scrollToSection('gallery')"><i
+        class="fa-solid fa-images"></i></button>
+    <button class="nav-item" data-tooltip="RSVP" onclick="scrollToSection('rsvp')"><i
+        class="fa-solid fa-envelope"></i></button>
+  </nav>
+
+  <div class="toast" id="toast"></div>
+
+  <audio id="bgMusic" loop preload="auto">
+    <source src="audio/backsound.mp3" type="audio/mpeg">
+  </audio>
+
+  <script src="assets/script.js"></script>
+</body>
+
+</html>

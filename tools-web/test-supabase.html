@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Test Supabase Connection</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js/dist/umd/supabase.js"></script>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      max-width: 800px;
+      margin: 50px auto;
+      padding: 20px;
+      background: #f5f5f5;
+    }
+    .container {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    h1 {
+      color: #333;
+      margin-bottom: 20px;
+    }
+    .status {
+      padding: 15px;
+      border-radius: 8px;
+      margin: 10px 0;
+      font-weight: 500;
+    }
+    .success {
+      background: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+    }
+    .error {
+      background: #f8d7da;
+      color: #721c24;
+      border: 1px solid #f5c6cb;
+    }
+    .info {
+      background: #d1ecf1;
+      color: #0c5460;
+      border: 1px solid #bee5eb;
+    }
+    button {
+      background: #007bff;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+      margin: 10px 5px;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+    button:disabled {
+      background: #ccc;
+      cursor: not-allowed;
+    }
+    pre {
+      background: #f8f9fa;
+      padding: 15px;
+      border-radius: 6px;
+      overflow-x: auto;
+      font-size: 14px;
+    }
+    .input-group {
+      margin: 15px 0;
+    }
+    .input-group label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: 600;
+      color: #555;
+    }
+    .input-group input,
+    .input-group select,
+    .input-group textarea {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+    .input-group textarea {
+      min-height: 80px;
+      resize: vertical;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🧪 Test Supabase Connection</h1>
+    
+    <div id="status"></div>
+    
+    <h2>1. Test Connection</h2>
+    <button onclick="testConnection()">Test Connection</button>
+    
+    <h2>2. Load Wishes</h2>
+    <button onclick="loadWishes()">Load All Wishes</button>
+    
+    <h2>3. Insert Test Wish</h2>
+    <div class="input-group">
+      <label>Nama:</label>
+      <input type="text" id="testName" value="Test User" placeholder="Nama">
+    </div>
+    <div class="input-group">
+      <label>Kehadiran:</label>
+      <select id="testAttend">
+        <option value="hadir">Hadir</option>
+        <option value="tidak">Tidak</option>
+        <option value="ragu">Ragu</option>
+      </select>
+    </div>
+    <div class="input-group">
+      <label>Ucapan:</label>
+      <textarea id="testMsg" placeholder="Ucapan test">Selamat menempuh hidup baru! Semoga langgeng sampai maut memisahkan.</textarea>
+    </div>
+    <button onclick="insertTestWish()">Insert Test Wish</button>
+    
+    <h2>4. Delete All Test Data</h2>
+    <button onclick="deleteAllWishes()" style="background: #dc3545;">⚠️ Delete All Wishes</button>
+    
+    <div id="result"></div>
+  </div>
+
+  <script>
+    // GANTI DENGAN CREDENTIALS ANDA
+    const SUPABASE_URL = "https://nvepxmtqmrvlgvtcyzaf.supabase.co";
+    const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im52ZXB4bXRxbXJ2bGd2dGN5emFmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzg3NDc0MDUsImV4cCI6MjA5NDMyMzQwNX0.PQSxMBOBs6LT2--SIe4OD3OuX28f9dh60eKYLeaBhS0";
+
+    let supabaseClient;
+
+    function showStatus(message, type = 'info') {
+      const statusDiv = document.getElementById('status');
+      statusDiv.innerHTML = `<div class="status ${type}">${message}</div>`;
+    }
+
+    function showResult(data) {
+      const resultDiv = document.getElementById('result');
+      resultDiv.innerHTML = `<h3>Result:</h3><pre>${JSON.stringify(data, null, 2)}</pre>`;
+    }
+
+    async function testConnection() {
+      showStatus('Testing connection...', 'info');
+      
+      try {
+        supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+        
+        // Test query
+        const { data, error } = await supabaseClient
+          .from('rsvps')
+          .select('count')
+          .limit(1);
+        
+        if (error) {
+          showStatus(`❌ Connection failed: ${error.message}`, 'error');
+          showResult(error);
+          return;
+        }
+        
+        showStatus('✅ Connection successful! Supabase is working.', 'success');
+        showResult({ message: 'Connected successfully', data });
+        
+      } catch (error) {
+        showStatus(`❌ Error: ${error.message}`, 'error');
+        showResult(error);
+      }
+    }
+
+    async function loadWishes() {
+      showStatus('Loading wishes...', 'info');
+      
+      try {
+        if (!supabaseClient) {
+          supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+        }
+        
+        const { data, error } = await supabaseClient
+          .from('rsvps')
+          .select('*')
+          .order('time', { ascending: false });
+        
+        if (error) {
+          showStatus(`❌ Failed to load: ${error.message}`, 'error');
+          showResult(error);
+          return;
+        }
+        
+        showStatus(`✅ Loaded ${data.length} wishes`, 'success');
+        showResult(data);
+        
+      } catch (error) {
+        showStatus(`❌ Error: ${error.message}`, 'error');
+        showResult(error);
+      }
+    }
+
+    async function insertTestWish() {
+      showStatus('Inserting test wish...', 'info');
+      
+      try {
+        if (!supabaseClient) {
+          supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+        }
+        
+        const name = document.getElementById('testName').value;
+        const attend = document.getElementById('testAttend').value;
+        const msg = document.getElementById('testMsg').value;
+        
+        const rsvp = {
+          name,
+          attend,
+          guests: 1,
+          msg,
+          time: new Date().toISOString()
+        };
+        
+        const { data, error } = await supabaseClient
+          .from('rsvps')
+          .insert([rsvp])
+          .select();
+        
+        if (error) {
+          showStatus(`❌ Failed to insert: ${error.message}`, 'error');
+          showResult(error);
+          return;
+        }
+        
+        showStatus('✅ Test wish inserted successfully!', 'success');
+        showResult(data);
+        
+      } catch (error) {
+        showStatus(`❌ Error: ${error.message}`, 'error');
+        showResult(error);
+      }
+    }
+
+    async function deleteAllWishes() {
+      if (!confirm('⚠️ Are you sure? This will delete ALL wishes!')) {
+        return;
+      }
+      
+      showStatus('Deleting all wishes...', 'info');
+      
+      try {
+        if (!supabaseClient) {
+          supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+        }
+        
+        // Note: This requires proper RLS policies
+        const { error } = await supabaseClient
+          .from('rsvps')
+          .delete()
+          .neq('id', 0); // Delete all
+        
+        if (error) {
+          showStatus(`❌ Failed to delete: ${error.message}`, 'error');
+          showResult(error);
+          return;
+        }
+        
+        showStatus('✅ All wishes deleted', 'success');
+        showResult({ message: 'All data deleted' });
+        
+      } catch (error) {
+        showStatus(`❌ Error: ${error.message}`, 'error');
+        showResult(error);
+      }
+    }
+
+    // Auto test on load
+    window.onload = () => {
+      testConnection();
+    };
+  </script>
+</body>
+</html>

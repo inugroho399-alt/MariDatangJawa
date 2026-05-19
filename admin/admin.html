@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - Zahra & Andi</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js/dist/umd/supabase.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Config (optional - untuk development lokal) -->
+  <script src="../assets/config.js" onerror="console.log('Using default config')"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600;700&display=swap');
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    :root {
+      --sage: #5D6D4E;
+      --sage-light: #849674;
+      --sage-dark: #3F4A35;
+      --dusty-rose: #A68481;
+      --dusty-rose-light: #D9C5C3;
+      --ivory: #FDFBF7;
+      --ivory-dark: #F5F0E6;
+      --gold: #B59449;
+      --gold-light: #D4C18D;
+      --gold-dark: #8C7339;
+      --taupe: #7D705F;
+      --dark: #2D2A26;
+      --text: #3D3935;
+      --text-light: #7D7872;
+      --glass: rgba(255, 255, 255, 0.65);
+      --glass-border: rgba(255, 255, 255, 0.4);
+      --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.08);
+      --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+      --danger: #dc3545;
+      --success: #28a745;
+      --warning: #ffc107;
+      --info: #17a2b8;
+    }
+    
+    body {
+      font-family: 'Lora', serif;
+      background: linear-gradient(135deg, var(--ivory) 0%, var(--ivory-dark) 50%, var(--dusty-rose-light) 100%);
+      color: var(--text);
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+    }
+    
+    body::before {
+      content: '';
+      position: fixed;
+      top: -50%;
+      right: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(181,148,73,0.05) 0%, transparent 70%);
+      animation: rotate 30s linear infinite;
+      pointer-events: none;
+      z-index: 0;
+    }
+    
+    @keyframes rotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    
+    /* Login Screen */
+    .login-screen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      position: relative;
+      z-index: 1;
+    }
+    
+    .login-box {
+      background: var(--glass);
+      backdrop-filter: blur(25px);
+      -webkit-backdrop-filter: blur(25px);
+      padding: 3.5rem 3rem;
+      border-radius: 32px;
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--shadow-lg);
+      width: 100%;
+      max-width: 450px;
+      animation: fadeInUp 0.8s ease;
+    }
+    
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .login-box h1 {
+      font-family: 'Playfair Display', serif;
+      text-align: center;
+      margin-bottom: 0.8rem;
+      color: var(--dark);
+      font-size: 2rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+    }
+    
+    .login-box h1 i {
+      color: var(--gold);
+      font-size: 1.8rem;
+    }
+    
+    .login-box p {
+      font-family: 'Cormorant Garamond', serif;
+      text-align: center;
+      color: var(--taupe);
+      margin-bottom: 2.5rem;
+      font-size: 1.05rem;
+      font-style: italic;
+    }
+    
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+    
+    .form-group label {
+      display: block;
+      margin-bottom: 0.6rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-size: 1.05rem;
+      color: var(--dark);
+      letter-spacing: 0.5px;
+    }
+    
+    .form-group input {
+      width: 100%;
+      padding: 1rem 1.3rem;
+      border: 1.5px solid var(--dusty-rose-light);
+      border-radius: 12px;
+      font-family: 'Lora', serif;
+      font-size: 0.95rem;
+      background: rgba(255, 253, 247, 0.8);
+      color: var(--text);
+      transition: all 0.3s ease;
+    }
+    
+    .form-group input:focus {
+      outline: none;
+      border-color: var(--gold);
+      background: #fff;
+      box-shadow: 0 0 0 4px rgba(181, 148, 73, 0.1);
+      transform: translateY(-2px);
+    }
+    
+    .btn {
+      width: 100%;
+      padding: 1.1rem;
+      border: none;
+      border-radius: 50px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+    
+    .btn-primary {
+      font-family: 'Cormorant Garamond', serif;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      color: white;
+      box-shadow: 0 4px 15px rgba(166, 139, 76, 0.3);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .btn-primary::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      transform: translate(-50%, -50%);
+      transition: width 0.6s, height 0.6s;
+    }
+    
+    .btn-primary:hover::before {
+      width: 300px;
+      height: 300px;
+    }
+    
+    .btn-primary:hover {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(166, 139, 76, 0.4);
+    }
+    
+    .btn-danger {
+      font-family: 'Cormorant Garamond', serif;
+      letter-spacing: 1px;
+      background: linear-gradient(135deg, var(--danger), #c82333);
+      color: white;
+      box-shadow: 0 4px 12px rgba(220, 53, 69, 0.3);
+    }
+    
+    .btn-danger:hover {
+      background: linear-gradient(135deg, #c82333, #bd2130);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(220, 53, 69, 0.4);
+    }
+    
+    .btn-sm {
+      padding: 0.5rem 1rem;
+      font-size: 0.875rem;
+      width: auto;
+    }
+    
+    /* Dashboard Layout */
+    .dashboard {
+      display: none;
+      min-height: 100vh;
+    }
+    
+    .dashboard.active {
+      display: flex;
+    }
+    
+    /* Sidebar */
+    .sidebar {
+      width: 280px;
+      background: var(--glass);
+      backdrop-filter: blur(25px);
+      -webkit-backdrop-filter: blur(25px);
+      border-right: 1px solid var(--glass-border);
+      padding: 2rem 0;
+      position: fixed;
+      height: 100vh;
+      overflow-y: auto;
+      box-shadow: var(--shadow-md);
+      z-index: 100;
+    }
+    
+    .sidebar-header {
+      padding: 0 1.5rem 1.5rem;
+      border-bottom: 2px dashed var(--gold-light);
+      margin-bottom: 1.5rem;
+    }
+    
+    .sidebar-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      color: var(--dark);
+      margin-bottom: 0.4rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    
+    .sidebar-header h2 i {
+      color: var(--gold);
+    }
+    
+    .sidebar-header p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      color: var(--taupe);
+      font-style: italic;
+    }
+    
+    .sidebar-menu {
+      list-style: none;
+    }
+    
+    .sidebar-menu li {
+      margin-bottom: 0.5rem;
+    }
+    
+    .sidebar-menu a {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.9rem 1.5rem;
+      color: var(--text);
+      text-decoration: none;
+      font-family: 'Lora', serif;
+      font-size: 0.95rem;
+      transition: all 0.3s ease;
+      border-left: 3px solid transparent;
+    }
+    
+    .sidebar-menu a:hover {
+      background: rgba(181, 148, 73, 0.1);
+      border-left-color: var(--gold);
+      color: var(--dark);
+      transform: translateX(5px);
+    }
+    
+    .sidebar-menu a.active {
+      background: linear-gradient(90deg, rgba(181, 148, 73, 0.15), transparent);
+      border-left-color: var(--gold);
+      color: var(--dark);
+      font-weight: 600;
+    }
+    
+    .sidebar-menu i {
+      width: 20px;
+      text-align: center;
+    }
+    
+    .sidebar-footer {
+      padding: 1.5rem;
+      border-top: 2px dashed var(--gold-light);
+      margin-top: 2rem;
+    }
+    
+    /* Main Content */
+    .main-content {
+      margin-left: 280px;
+      padding: 2.5rem;
+      width: calc(100% - 280px);
+      position: relative;
+      z-index: 1;
+    }
+    
+    .page-header {
+      margin-bottom: 2.5rem;
+    }
+    
+    .page-header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      margin-bottom: 0.6rem;
+      color: var(--dark);
+      font-weight: 700;
+    }
+    
+    .page-header p {
+      font-family: 'Cormorant Garamond', serif;
+      color: var(--taupe);
+      font-size: 1.05rem;
+      font-style: italic;
+    }
+    
+    /* Stats Cards */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+    
+    .stat-card {
+      background: var(--glass);
+      backdrop-filter: blur(15px);
+      -webkit-backdrop-filter: blur(15px);
+      padding: 1.8rem;
+      border-radius: 16px;
+      border: 1px solid var(--glass-border);
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      box-shadow: var(--shadow-md);
+      transition: all 0.3s ease;
+    }
+    
+    .stat-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--gold-light);
+    }
+    
+    .stat-icon {
+      width: 65px;
+      height: 65px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      box-shadow: var(--shadow-sm);
+    }
+    
+    .stat-icon.primary {
+      background: linear-gradient(135deg, rgba(93, 109, 78, 0.15), rgba(93, 109, 78, 0.05));
+      color: var(--sage);
+    }
+    
+    .stat-icon.success {
+      background: linear-gradient(135deg, rgba(40, 167, 69, 0.15), rgba(40, 167, 69, 0.05));
+      color: var(--success);
+    }
+    
+    .stat-icon.danger {
+      background: linear-gradient(135deg, rgba(220, 53, 69, 0.15), rgba(220, 53, 69, 0.05));
+      color: var(--danger);
+    }
+    
+    .stat-icon.warning {
+      background: linear-gradient(135deg, rgba(255, 193, 7, 0.15), rgba(255, 193, 7, 0.05));
+      color: var(--warning);
+    }
+    
+    .stat-content h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      margin-bottom: 0.3rem;
+      color: var(--dark);
+      font-weight: 700;
+    }
+    
+    .stat-content p {
+      font-family: 'Lora', serif;
+      color: var(--text-light);
+      font-size: 0.9rem;
+    }
+    
+    /* Card */
+    .card {
+      background: var(--glass);
+      backdrop-filter: blur(15px);
+      -webkit-backdrop-filter: blur(15px);
+      border-radius: 20px;
+      border: 1px solid var(--glass-border);
+      margin-bottom: 2rem;
+      box-shadow: var(--shadow-md);
+      transition: all 0.3s ease;
+    }
+    
+    .card:hover {
+      box-shadow: var(--shadow-lg);
+    }
+    
+    .card-header {
+      padding: 1.8rem;
+      border-bottom: 1px dashed var(--gold-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    
+    .card-header h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      color: var(--dark);
+      font-weight: 700;
+    }
+    
+    .card-header h3 i {
+      color: var(--gold);
+    }
+    
+    .card-body {
+      padding: 1.8rem;
+    }
+    
+    /* Table */
+    .table-container {
+      overflow-x: auto;
+    }
+    
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    
+    thead {
+      background: linear-gradient(135deg, rgba(181, 148, 73, 0.1), rgba(93, 109, 78, 0.05));
+    }
+    
+    th {
+      padding: 1.1rem;
+      text-align: left;
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--dark);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    
+    td {
+      padding: 1.1rem;
+      border-bottom: 1px solid rgba(181, 148, 73, 0.1);
+      font-family: 'Lora', serif;
+      font-size: 0.9rem;
+    }
+    
+    tbody tr {
+      transition: all 0.3s ease;
+    }
+    
+    tbody tr:hover {
+      background: rgba(181, 148, 73, 0.05);
+      transform: scale(1.01);
+    }
+    
+    /* Badge */
+    .badge {
+      display: inline-block;
+      padding: 0.35rem 0.9rem;
+      border-radius: 8px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      box-shadow: var(--shadow-sm);
+    }
+    
+    .badge-success {
+      background: linear-gradient(135deg, rgba(40, 167, 69, 0.15), rgba(40, 167, 69, 0.05));
+      color: var(--success);
+      border: 1px solid rgba(40, 167, 69, 0.2);
+    }
+    
+    .badge-danger {
+      background: linear-gradient(135deg, rgba(220, 53, 69, 0.15), rgba(220, 53, 69, 0.05));
+      color: var(--danger);
+      border: 1px solid rgba(220, 53, 69, 0.2);
+    }
+    
+    .badge-warning {
+      background: linear-gradient(135deg, rgba(255, 193, 7, 0.15), rgba(255, 193, 7, 0.05));
+      color: #856404;
+      border: 1px solid rgba(255, 193, 7, 0.2);
+    }
+    
+    /* Actions */
+    .actions {
+      display: flex;
+      gap: 0.6rem;
+    }
+    
+    .btn-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+      box-shadow: var(--shadow-sm);
+    }
+    
+    .btn-icon.edit {
+      background: linear-gradient(135deg, rgba(23, 162, 184, 0.15), rgba(23, 162, 184, 0.05));
+      color: var(--info);
+      border: 1px solid rgba(23, 162, 184, 0.2);
+    }
+    
+    .btn-icon.edit:hover {
+      background: var(--info);
+      color: white;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(23, 162, 184, 0.3);
+    }
+    
+    .btn-icon.delete {
+      background: linear-gradient(135deg, rgba(220, 53, 69, 0.15), rgba(220, 53, 69, 0.05));
+      color: var(--danger);
+      border: 1px solid rgba(220, 53, 69, 0.2);
+    }
+    
+    .btn-icon.delete:hover {
+      background: var(--danger);
+      color: white;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(220, 53, 69, 0.3);
+    }
+    
+    /* Search & Filter */
+    .toolbar {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+    
+    .search-box {
+      flex: 1;
+      min-width: 250px;
+      position: relative;
+    }
+    
+    .search-box input {
+      width: 100%;
+      padding: 0.9rem 1rem 0.9rem 2.8rem;
+      border: 1.5px solid var(--dusty-rose-light);
+      border-radius: 12px;
+      font-family: 'Lora', serif;
+      font-size: 0.9rem;
+      background: rgba(255, 253, 247, 0.8);
+      transition: all 0.3s ease;
+    }
+    
+    .search-box input:focus {
+      outline: none;
+      border-color: var(--gold);
+      background: #fff;
+      box-shadow: 0 0 0 4px rgba(181, 148, 73, 0.1);
+    }
+    
+    .search-box i {
+      position: absolute;
+      left: 1.1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--gold);
+    }
+    
+    .filter-select {
+      padding: 0.9rem 1.2rem;
+      border: 1.5px solid var(--dusty-rose-light);
+      border-radius: 12px;
+      font-family: 'Lora', serif;
+      font-size: 0.9rem;
+      background: rgba(255, 253, 247, 0.8);
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    
+    .filter-select:focus {
+      outline: none;
+      border-color: var(--gold);
+      box-shadow: 0 0 0 4px rgba(181, 148, 73, 0.1);
+    }
+    
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .modal.active {
+      display: flex;
+    }
+    
+    .modal-content {
+      background: var(--glass);
+      backdrop-filter: blur(25px);
+      -webkit-backdrop-filter: blur(25px);
+      border: 1px solid var(--glass-border);
+      border-radius: 24px;
+      width: 90%;
+      max-width: 550px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: var(--shadow-lg);
+    }
+    
+    .modal-header {
+      padding: 1.8rem;
+      border-bottom: 1px dashed var(--gold-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    
+    .modal-header h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      color: var(--dark);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    
+    .modal-header h3 i {
+      color: var(--gold);
+    }
+    
+    .modal-close {
+      background: none;
+      border: none;
+      font-size: 1.8rem;
+      cursor: pointer;
+      color: var(--text-light);
+      transition: all 0.3s ease;
+      width: 35px;
+      height: 35px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .modal-close:hover {
+      background: rgba(220, 53, 69, 0.1);
+      color: var(--danger);
+      transform: rotate(90deg);
+    }
+    
+    .modal-body {
+      padding: 1.8rem;
+    }
+    
+    .modal-body .form-group input,
+    .modal-body .form-group select,
+    .modal-body .form-group textarea {
+      width: 100%;
+      padding: 0.9rem 1.2rem;
+      border: 1.5px solid var(--dusty-rose-light);
+      border-radius: 12px;
+      font-family: 'Lora', serif;
+      font-size: 0.9rem;
+      background: rgba(255, 253, 247, 0.8);
+      transition: all 0.3s ease;
+    }
+    
+    .modal-body .form-group textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+    
+    .modal-body .form-group input:focus,
+    .modal-body .form-group select:focus,
+    .modal-body .form-group textarea:focus {
+      outline: none;
+      border-color: var(--gold);
+      background: #fff;
+      box-shadow: 0 0 0 4px rgba(181, 148, 73, 0.1);
+    }
+    
+    .modal-footer {
+      padding: 1.8rem;
+      border-top: 1px dashed var(--gold-light);
+      display: flex;
+      gap: 1rem;
+      justify-content: flex-end;
+    }
+    
+    /* Chart */
+    .chart-container {
+      position: relative;
+      height: 300px;
+    }
+    
+    /* Loading */
+    .loading {
+      text-align: center;
+      padding: 3rem;
+      color: var(--text-light);
+    }
+    
+    .loading i {
+      font-size: 2rem;
+      animation: spin 1s linear infinite;
+    }
+    
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 3rem;
+      color: var(--text-light);
+    }
+    
+    .empty-state i {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      opacity: 0.5;
+    }
+    
+    /* Responsive */
+    @media (max-width: 768px) {
+      .sidebar {
+        transform: translateX(-100%);
+        transition: transform 0.3s;
+      }
+      
+      .sidebar.active {
+        transform: translateX(0);
+      }
+      
+      .main-content {
+        margin-left: 0;
+        width: 100%;
+      }
+      
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Login Screen -->
+  <div class="login-screen" id="loginScreen">
+    <div class="login-box">
+      <h1><i class="fa-solid fa-lock"></i> Admin Login</h1>
+      <p>Zahra & Andi Wedding</p>
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" placeholder="Masukkan password admin" required>
+        </div>
+        <button type="submit" class="btn btn-primary">
+          <i class="fa-solid fa-sign-in-alt"></i>
+          Login
+        </button>
+      </form>
+      <p style="margin-top: 1rem; font-size: 0.875rem;">
+        <i class="fa-solid fa-info-circle"></i> Default password: <code>admin123</code>
+      </p>
+    </div>
+  </div>
+
+  <!-- Dashboard -->
+  <div class="dashboard" id="dashboard">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2><i class="fa-solid fa-heart"></i> Wedding Admin</h2>
+        <p>Zahra & Andi</p>
+      </div>
+      <ul class="sidebar-menu">
+        <li><a href="#" class="active" data-page="overview"><i class="fa-solid fa-chart-line"></i> Overview</a></li>
+        <li><a href="#" data-page="wishes"><i class="fa-solid fa-comments"></i> Ucapan & RSVP</a></li>
+        <li><a href="#" data-page="guests"><i class="fa-solid fa-users"></i> Daftar Tamu</a></li>
+        <li><a href="#" data-page="export"><i class="fa-solid fa-download"></i> Export Data</a></li>
+      </ul>
+      <div class="sidebar-footer">
+        <button class="btn btn-danger btn-sm" onclick="logout()">
+          <i class="fa-solid fa-sign-out-alt"></i>
+          Logout
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Overview Page -->
+      <div class="page" id="overviewPage">
+        <div class="page-header">
+          <h1>Dashboard Overview</h1>
+          <p>Statistik undangan pernikahan Zahra & Andi</p>
+        </div>
+
+        <div class="stats-grid" id="statsGrid">
+          <div class="stat-card">
+            <div class="stat-icon primary">
+              <i class="fa-solid fa-envelope"></i>
+            </div>
+            <div class="stat-content">
+              <h3 id="totalRsvp">0</h3>
+              <p>Total RSVP</p>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon success">
+              <i class="fa-solid fa-check-circle"></i>
+            </div>
+            <div class="stat-content">
+              <h3 id="totalHadir">0</h3>
+              <p>Akan Hadir</p>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon danger">
+              <i class="fa-solid fa-times-circle"></i>
+            </div>
+            <div class="stat-content">
+              <h3 id="totalTidak">0</h3>
+              <p>Berhalangan</p>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon warning">
+              <i class="fa-solid fa-question-circle"></i>
+            </div>
+            <div class="stat-content">
+              <h3 id="totalRagu">0</h3>
+              <p>Masih Ragu</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3><i class="fa-solid fa-chart-pie"></i> Statistik Kehadiran</h3>
+          </div>
+          <div class="card-body">
+            <div class="chart-container">
+              <canvas id="attendanceChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3><i class="fa-solid fa-clock"></i> Ucapan Terbaru</h3>
+          </div>
+          <div class="card-body">
+            <div id="recentWishes"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Wishes Page -->
+      <div class="page" id="wishesPage" style="display: none;">
+        <div class="page-header">
+          <h1>Manage Ucapan & RSVP</h1>
+          <p>Kelola semua ucapan dan konfirmasi kehadiran</p>
+        </div>
+
+        <div class="toolbar">
+          <div class="search-box">
+            <i class="fa-solid fa-search"></i>
+            <input type="text" id="searchWish" placeholder="Cari nama tamu...">
+          </div>
+          <select class="filter-select" id="filterAttend">
+            <option value="">Semua Status</option>
+            <option value="hadir">Akan Hadir</option>
+            <option value="tidak">Berhalangan</option>
+            <option value="ragu">Masih Ragu</option>
+          </select>
+        </div>
+
+        <div class="card">
+          <div class="card-body">
+            <div class="table-container">
+              <table id="wishesTable">
+                <thead>
+                  <tr>
+                    <th>Nama</th>
+                    <th>Status</th>
+                    <th>Tamu</th>
+                    <th>Ucapan</th>
+                    <th>Waktu</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="wishesTableBody">
+                  <tr>
+                    <td colspan="6" class="loading">
+                      <i class="fa-solid fa-spinner fa-spin"></i>
+                      <p>Loading...</p>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Guests Page -->
+      <div class="page" id="guestsPage" style="display: none;">
+        <div class="page-header">
+          <h1>Daftar Tamu</h1>
+          <p>Daftar tamu yang sudah konfirmasi kehadiran</p>
+        </div>
+
+        <div class="card">
+          <div class="card-body">
+            <div id="guestsList"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Export Page -->
+      <div class="page" id="exportPage" style="display: none;">
+        <div class="page-header">
+          <h1>Export Data</h1>
+          <p>Download data RSVP dalam berbagai format</p>
+        </div>
+
+        <div class="card">
+          <div class="card-body">
+            <button class="btn btn-primary" onclick="exportToCSV()">
+              <i class="fa-solid fa-file-csv"></i>
+              Export to CSV
+            </button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Edit Modal -->
+  <div class="modal" id="editModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-edit"></i> Edit Ucapan</h3>
+        <button class="modal-close" onclick="closeEditModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="editForm">
+          <input type="hidden" id="editId">
+          <div class="form-group">
+            <label>Nama</label>
+            <input type="text" id="editName" required>
+          </div>
+          <div class="form-group">
+            <label>Status Kehadiran</label>
+            <select id="editAttend" required>
+              <option value="hadir">Akan Hadir</option>
+              <option value="tidak">Berhalangan</option>
+              <option value="ragu">Masih Ragu</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Jumlah Tamu</label>
+            <input type="number" id="editGuests" min="1" max="10" required>
+          </div>
+          <div class="form-group">
+            <label>Ucapan</label>
+            <textarea id="editMsg" rows="4" required></textarea>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-primary" onclick="saveEdit()">
+          <i class="fa-solid fa-save"></i>
+          Simpan
+        </button>
+        <button class="btn btn-danger" onclick="closeEditModal()">
+          Batal
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="admin.js"></script>
+</body>
+</html>
